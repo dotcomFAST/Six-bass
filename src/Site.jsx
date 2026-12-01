@@ -14,7 +14,7 @@ function Reveal({ children, className = '', delay = 0 }) {
 
 function ScrollTop() {
 	const { pathname } = useLocation()
-	useEffect(() => window.scrollTo(0, 0), [pathname])
+	useEffect(() => { window.scrollTo(0, 0) }, [pathname])
 	return null
 }
 
