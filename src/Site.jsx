@@ -92,7 +92,11 @@ function Footer({ t, lang, setLang }) {
 }
 
 function Site() {
-	const [lang, setLang] = useState('ua')
+	// A ?lang=uk (or ua) / ?lang=en link opens the site in that language (used by the portfolio).
+	const [lang, setLang] = useState(() => {
+		const fromLink = new URLSearchParams(window.location.search).get('lang')
+		return fromLink === 'en' ? 'en' : 'ua'
+	})
 	const t = copy[lang]
 	useEffect(() => { document.documentElement.lang = lang === 'ua' ? 'uk' : 'en' }, [lang])
 	return <BrowserRouter basename={import.meta.env.BASE_URL}><ScrollTop/><Header t={t} lang={lang} setLang={setLang}/><Routes><Route path="/" element={<Home t={t}/>}/><Route path="/courses" element={<Courses t={t}/>}/><Route path="/instructors" element={<Instructors t={t}/>}/><Route path="/pricing" element={<Pricing t={t}/>}/><Route path="/contact" element={<Contact t={t}/>}/><Route path="*" element={<Home t={t}/>}/></Routes><Footer t={t} lang={lang} setLang={setLang}/></BrowserRouter>
